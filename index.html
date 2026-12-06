@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f1ec" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <title>Slam-A-Winner</title>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="masthead">
+      <div class="wordmark">
+        <span class="cabinet-mark" aria-hidden="true"></span>
+        <h1>Slam-A-Winner</h1>
+      </div>
+      <div class="toolbar">
+        <label class="theme-picker" for="theme-preset">Theme
+          <select class="utility" id="theme-preset"></select>
+        </label>
+        <button id="sound" class="utility" type="button" aria-pressed="false">Sound off</button>
+      </div>
+    </header>
+    <section class="machine" aria-label="Slam-A-Winner game">
+      <div class="stage">
+        <canvas id="playfield" aria-label="Three-dimensional arcade cabinet" aria-describedby="instructions"></canvas>
+        <div id="loading" class="loading">Loading the cabinet…</div>
+        <div class="stage-label"><i aria-hidden="true"></i><span id="stage-state">Loading</span></div>
+      </div>
+      <aside class="console" aria-label="Score and controls">
+        <div class="scoreboard">
+          <div class="score-label eyebrow" id="tickets-label">Tickets won</div>
+          <output class="score" id="tickets" aria-labelledby="tickets-label" aria-live="off">0</output>
+          <div class="score-line"><span class="eyebrow" id="jackpot-label">Jackpot</span><output id="jackpot" aria-labelledby="jackpot-label" aria-live="off">150</output></div>
+          <div class="score-line"><span class="eyebrow" id="last-win-label">Last drop</span><output id="last-win" aria-labelledby="last-win-label" aria-live="off">—</output></div>
+          <div class="score-line" id="bonus-row" hidden><span class="eyebrow" id="bonus-label">Bonus drops won</span><output id="bonus" aria-labelledby="bonus-label" aria-live="off">0</output></div>
+          <div class="score-line"><span class="eyebrow">Balls in play</span><span id="active">0</span></div>
+        </div>
+        <div class="camera-control">
+          <label class="eyebrow" for="zoom">Camera zoom</label>
+          <input id="zoom" type="range" min="0" max="100" value="0" disabled />
+        </div>
+        <div class="instructions" id="instructions">
+          <h2>Time your drop.</h2>
+          <p>Drop a ball through a numbered pocket to win its ticket value.</p>
+        </div>
+        <button id="drop" class="drop-button" type="button" disabled>
+          <span class="drop-arrow" aria-hidden="true">↓</span><span>Drop ball</span><kbd>Space</kbd>
+        </button>
+      </aside>
+    </section>
+    <footer class="feedback" role="status">
+      <span class="feedback-light" aria-hidden="true"></span><span id="feedback">Loading the game.</span>
+    </footer>
+    <details class="theme-editor">
+      <summary>Edit theme colors</summary>
+      <div class="theme-editor-content">
+        <div id="theme-colors" class="theme-colors"></div>
+        <div id="theme-effects" class="theme-effects"></div>
+        <button id="theme-reset" class="utility" type="button">Reset preset</button>
+        <form id="save-theme" class="theme-save">
+          <label for="theme-name">Theme name</label>
+          <input id="theme-name" name="themeName" maxlength="48" required />
+          <button class="utility" type="submit">Save as theme</button>
+          <span id="theme-save-status" role="status"></span>
+        </form>
+      </div>
+    </details>
+    <details class="prize-guide">
+      <summary>Wheel prizes</summary>
+      <div class="prize-guide-content">
+        <img id="prize-map" width="1024" height="1024" alt="Top-down prize wheel with ticket amounts next to their pockets, two JP pockets and one 2× pocket." />
+        <ul>
+          <li><strong>Numbers</strong> award that many tickets.</li>
+          <li><strong>JP</strong> awards the current jackpot of <span id="jackpot-legend">150</span> tickets.</li>
+          <li><strong>2×</strong> awards two bonus drops.</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
